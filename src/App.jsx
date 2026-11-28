@@ -34,7 +34,7 @@ export default function App() {
       <IntroOverlay />
       <Navbar />
 
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <Hero />
 
         {/* The river flows behind the journey, the projects and the closing

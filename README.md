@@ -45,7 +45,7 @@ array:
   problem: 'The one-line hook.',
   detail: ['Paragraph one.', 'Paragraph two.'],
   tags: ['Tag', 'Tag'],
-  repo: `${GH}/my-new-project`,
+  repo: 'https://github.com/your-account/my-new-project', // optional public link
   featured: true, // optional — restrained "Featured" chip, use sparingly
 }
 ```
@@ -80,8 +80,8 @@ EmailJS. The actual protection is your EmailJS account's domain allowlist
 and rate limits, not secrecy of these IDs. The template `emailjs.send()` is
 called with receives three fields: `from_name`, `reply_to`, `message`.
 
-If sending fails (or the keys aren't configured), the form shows an error
-plus a `mailto:` link to `profile.email` so a recruiter is never blocked.
+With no EmailJS configuration, the mailbox links directly to `profile.email`.
+If a configured form fails to send, it also offers the direct email link.
 
 ## Deploying to GitHub Pages
 
@@ -93,15 +93,15 @@ One-time setup:
    secrets: `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`,
    `VITE_EMAILJS_PUBLIC_KEY`. Vite inlines `VITE_*` env vars at **build**
    time, and the build runs on GitHub's runner, not your machine — `.env` is
-   gitignored, so without these secrets the deployed contact form fails
-   silently while still working on localhost.
+   gitignored. These settings are optional if visitors should contact you
+   through the direct email link.
 3. Push to `main`. The Actions tab shows the build/deploy run.
 
-`vite.config.js` sets `base: '/portfolio/'` for production builds only
-(dev stays `/`) — this must match the actual repo name. Anything that
+`vite.config.js` sets `base: '/Portfolio/'` for production builds and local
+preview (dev stays `/`). The path matches the repository name. Anything that
 references a file in `public/` does so via `import.meta.env.BASE_URL`
 (see `profile.resume.file` usage in `Hero.jsx`/`ResumeBox.jsx`), not a bare
-`/path`, since a bare absolute path breaks under the `/portfolio/` prefix.
+`/path`, since a bare absolute path breaks under the `/Portfolio/` prefix.
 `og:image`/`og:url` in `index.html` are full absolute URLs for the same
 reason but from the other direction — `<meta content>` values are never
 rewritten by Vite's `base`, unlike `<link href>`/`<script src>`.

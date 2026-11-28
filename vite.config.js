@@ -2,12 +2,8 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-// GitHub Pages serves this from /portfolio/, not the domain root, so every
-// built asset path needs that prefix. Dev keeps '/' so `npm run dev` is
-// unaffected. Anything referencing /public must go through
-// import.meta.env.BASE_URL rather than an absolute "/..." path, or it will
-// 404 once deployed.
-export default defineConfig(({ command }) => ({
-  base: command === 'build' ? '/portfolio/' : '/',
+// The GitHub Pages project path uses the repository's exact casing.
+export default defineConfig(({ command, isPreview }) => ({
+  base: command === 'build' || isPreview ? '/Portfolio/' : '/',
   plugins: [react(), tailwindcss()],
 }))

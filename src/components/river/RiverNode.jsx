@@ -330,7 +330,7 @@ export default function RiverNode({ stop, index }) {
 
   const isProject = stop.kind === 'project'
   const heading = isProject ? stop.name : stop.title
-  const meta = isProject ? `${stop.domain} · ${stop.period}` : stop.subtitle
+  const meta = isProject ? [stop.domain, stop.period].filter(Boolean).join(' · ') : stop.subtitle
   const featured = isProject && stop.featured === true
 
   const side = isDesktop ? (marker?.side ?? 'right') : 'full'
@@ -349,7 +349,7 @@ export default function RiverNode({ stop, index }) {
 
       {/* Repo badge lives on the marker, not the card — a separate Tab
           stop with its own focus ring. */}
-      {isProject && (
+      {isProject && stop.repo && (
         <motion.a
           href={stop.repo}
           target="_blank"

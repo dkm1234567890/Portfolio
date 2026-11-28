@@ -32,7 +32,7 @@ export const profile = {
 
   resume: {
     file: 'resume.pdf', // goes in /public
-    updated: 'July 2026',
+    updated: 'November 2026',
   },
 };
 

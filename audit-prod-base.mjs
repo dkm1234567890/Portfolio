@@ -6,7 +6,7 @@ const browser = await puppeteer.launch({
 })
 const page = await browser.newPage()
 
-const res = await page.goto('http://localhost:4173/portfolio/', { waitUntil: 'networkidle0' })
+const res = await page.goto('http://localhost:4173/Portfolio/', { waitUntil: 'networkidle0' })
 const body = await res.text()
 console.log('--- raw response body ---')
 console.log(body)

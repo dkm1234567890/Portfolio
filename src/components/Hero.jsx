@@ -38,6 +38,7 @@ export default function Hero() {
           </a>
           <a
             href={import.meta.env.BASE_URL + profile.resume.file}
+            download
             className="rounded-full border border-border-strong px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary"
           >
             Download resume

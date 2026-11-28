@@ -7,6 +7,12 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 const EASE = [0.22, 1, 0.36, 1]
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const MIN_MESSAGE_LENGTH = 20
+const {
+  VITE_EMAILJS_SERVICE_ID: serviceId,
+  VITE_EMAILJS_TEMPLATE_ID: templateId,
+  VITE_EMAILJS_PUBLIC_KEY: publicKey,
+} = import.meta.env
+const canSend = [serviceId, templateId, publicKey].every((value) => value?.trim())
 // `trap` is the honeypot. Deliberately not called "company" or anything
 // else a browser's autofill recognises — autofill ignores autoComplete="off"
 // often enough that a real visitor's form would be silently dropped.
@@ -206,10 +212,10 @@ export default function Mailbox() {
     setStatus('sending')
     try {
       await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        serviceId,
+        templateId,
         { from_name: fields.name.trim(), reply_to: fields.email.trim(), message: fields.message.trim() },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+        publicKey
       )
       setStatus('success')
     } catch {
@@ -236,10 +242,15 @@ export default function Mailbox() {
       <h2 id="contact-heading" className="font-display text-2xl font-semibold text-ink">
         Contact
       </h2>
-      <p className="mt-1 max-w-xs text-sm text-ink-muted">Have a role in mind? Drop a note in the mailbox.</p>
+      <p className="mt-1 max-w-xs text-sm text-ink-muted">Have a role in mind? Send me a message.</p>
 
       <motion.div layout transition={{ duration: reduced ? 0 : 0.32, ease: EASE }} className="mt-6 w-full max-w-sm">
-        {!open ? (
+        {!canSend ? (
+          <a href={`mailto:${profile.email}`} className="inline-flex flex-col items-center gap-2">
+            <MailboxArt raised={false} popped={false} reduced={reduced} />
+            <span className="text-sm font-semibold text-primary">Email me directly</span>
+          </a>
+        ) : !open ? (
           <button
             ref={triggerRef}
             type="button"

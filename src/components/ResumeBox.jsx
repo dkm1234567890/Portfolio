@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
+import { profile } from '../data/profile'
 
 const EASE = [0.22, 1, 0.36, 1]
 
@@ -55,12 +56,21 @@ export default function ResumeBox() {
       <h2 id="resume-heading" className="font-display text-2xl font-semibold text-ink">
         Resume
       </h2>
-            Resume available on request.
-
       <div className="mt-6">
         <CrateArt reduced={reduced} />
       </div>
-
+      <a
+        href={`${import.meta.env.BASE_URL}${profile.resume.file}`}
+        download
+        aria-describedby="resume-format"
+        className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent-cta px-6 py-3 text-sm font-semibold text-accent-on focus-visible:outline-2 focus-visible:outline-offset-4"
+      >
+        Download resume
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <path d="M8 1v9m-4-4 4 4 4-4M2 11v3h12v-3" />
+        </svg>
+      </a>
+      <p id="resume-format" className="mt-2 text-sm text-ink-muted">PDF</p>
     </section>
   )
 }

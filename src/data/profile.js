@@ -28,8 +28,7 @@ export const profile = {
   },
 
   resume: {
-    file: 'resume.pdf', // goes in /public
-    updated: 'July 2026',
+    file: 'Dodda_Krishna_Murthy_Sapiens_AI_Resume.pdf',
   },
 };
 

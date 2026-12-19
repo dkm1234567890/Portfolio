@@ -76,7 +76,23 @@ test('contact form sends successfully (EmailJS mocked)', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Send another message' })).toBeVisible()
 })
 
-test('placeholder resume download is not shown', async ({ page  }) => {
-  await page.goto('/')
-  await expect(page.locator('#resume').getByRole('link', { name: 'Download resume' })).toHaveCount(0)
-})
+for (const width of [390, 1280]) {
+  test(`resume downloads the published PDF at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    const link = page.locator('#resume').getByRole('link', { name: 'Download resume' })
+    const filename = 'Dodda_Krishna_Murthy_Sapiens_AI_Resume.pdf'
+    await expect(link).toHaveAttribute('href', '/' + filename)
+    await link.scrollIntoViewIfNeeded()
+    await expect(link).toBeInViewport({ ratio: 1 })
+    const pending = page.waitForEvent('download')
+    await link.click()
+    const download = await pending
+    expect(download.suggestedFilename()).toBe(filename)
+    const stream = await download.createReadStream()
+    const chunks = []
+    for await (const chunk of stream) chunks.push(chunk)
+    expect(chunks[0].toString('ascii', 0, 5)).toBe('%PDF-')
+  })
+}

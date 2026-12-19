@@ -10,6 +10,7 @@ export default function Hero() {
       id="about"
       className="relative flex min-h-svh flex-col overflow-hidden pt-16"
     >
+      {!reduced && Array.from({ length: 10 }, (_, i) => (<motion.span key={i} aria-hidden="true" className="pointer-events-none absolute top-0 h-12 w-px bg-gradient-to-b from-transparent via-teal-300/40 to-transparent" style={{ left: `${(i * 37 + 5) % 100}%` }} animate={{ y: ['-15vh', '115vh'] }} transition={{ duration: 7 + (i % 4), delay: i * 0.6, repeat: Infinity, ease: 'linear' }} />))}
       <div className="relative z-20 mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-6 py-12">
         <p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-accent-text">
           {profile.role}

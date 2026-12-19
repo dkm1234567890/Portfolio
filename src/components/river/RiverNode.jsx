@@ -349,7 +349,7 @@ export default function RiverNode({ stop, index }) {
 
       {/* Repo badge lives on the marker, not the card — a separate Tab
           stop with its own focus ring. */}
-      {isProject && (
+      {isProject && stop.repo && (
         <motion.a
           href={stop.repo}
           target="_blank"

@@ -13,8 +13,8 @@ export const journey = [
     title: 'Where this starts',
     subtitle: 'Amrita School of Computing · B.Tech CSE · 2021–2025',
     body: [
-      'I studied Computer Science at Amrita School of Computing, and spent most of it drawn to the layer below whatever I was working in. Writing a web app made me want to understand the requests; understanding the requests made me want to watch the packets in Wireshark.',
-      'That is roughly the shape of everything downstream: eleven projects that keep moving toward the systems end of the stack — sockets, servers, Linux, load under stress — with a detour into machine learning that stuck.',
+      'I studied Computer Science at Amrita School of Computing. My work includes data engineering, machine learning and agentic AI.',
+      'The projects below span software, systems and AI, including hackathon builds.',
     ],
   },
 

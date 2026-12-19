@@ -177,7 +177,7 @@ export const projects = [
     slug: 'touch-me-not-prolog',
     name: '"Touch Me Not" for Babies',
     domain: 'Artificial Intelligence',
-    period: 'TODO: add dates',
+    period: 'Project',
     problem: 'Can a rule-based system reason about what is safe for an infant to touch?',
     detail: [
       'A Prolog expert system that classifies household objects as safe or unsafe for infants.',

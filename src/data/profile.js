@@ -10,16 +10,13 @@ export const profile = {
 
   // One line, under 12 words, that says what you do. Not an "objective" —
   // objectives talk about what you want; this talks about what you are.
-  role: 'Software Engineer',
-  tagline: 'Networks, systems and the occasional machine learning model.',
+  role: 'Software Engineer - Data Engineering',
+  tagline: 'Data engineering, machine learning and agentic AI.',
 
   // The hero paragraph. Two sentences maximum. A recruiter reads this and
   // nothing else if it doesn't earn them.
-  intro:
-    'Computer Science graduate from Amrita School of Computing, working across ' +
-    'networking, Linux systems and applied machine learning. I like problems ' +
-    'where I have to understand the layer underneath the one I am working in.',
-
+  intro: 'Computer Science graduate from Amrita School of Computing, working in data engineering and exploring machine learning and agentic AI.',
+  
   location: 'Andhra Pradesh, India',
 
   email: 'dkmurthy32@gmail.com',

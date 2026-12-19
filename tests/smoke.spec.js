@@ -76,16 +76,7 @@ test('contact form sends successfully (EmailJS mocked)', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Send another message' })).toBeVisible()
 })
 
-test('resume download link points to a real file', async ({ page, request }) => {
+test('placeholder resume download is not shown', async ({ page  }) => {
   await page.goto('/')
-
-  const href = await page
-    .locator('#resume')
-    .getByRole('link', { name: 'Download resume' })
-    .getAttribute('href')
-  expect(href).toBeTruthy()
-
-  const res = await request.get(new URL(href, page.url()).href)
-  expect(res.status()).toBe(200)
-  expect(res.headers()['content-type']).toContain('pdf')
+  await expect(page.locator('#resume').getByRole('link', { name: 'Download resume' })).toHaveCount(0)
 })

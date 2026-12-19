@@ -30,7 +30,7 @@ export const projects = [
       'Handled grid state, hit detection and turn management with arrays and loops only — no external libraries.',
     ],
     tags: ['C', 'Flowgorithm', 'Game Logic'],
-    repo: `${GH}/battleship-game-c`,
+    repo: null,
   },
 
   {
@@ -45,7 +45,7 @@ export const projects = [
       'First project where I had to think about how something felt to use, not just whether it ran.',
     ],
     tags: ['HTML', 'CSS', 'JavaScript', 'UI'],
-    repo: `${GH}/racers-edge`,
+    repo: null,
   },
 
   {
@@ -60,7 +60,7 @@ export const projects = [
       'Did the data modelling first — working out the entities and relationships before writing queries made the rest straightforward.',
     ],
     tags: ['DBMS', 'SQL', 'PHP', 'Data Modelling'],
-    repo: `${GH}/farmer-irrigation-analysis`,
+    repo: null,
   },
 
   {
@@ -75,7 +75,7 @@ export const projects = [
       'Used file handling and object persistence to keep state between runs.',
     ],
     tags: ['Java', 'OOP', 'MVC', 'File I/O'],
-    repo: `${GH}/hotel-management-system`,
+    repo: null,
   },
 
   {
@@ -90,7 +90,7 @@ export const projects = [
       'Comparing three models on one problem taught me more than any single model would have — they disagree in informative ways.',
     ],
     tags: ['Python', 'Time Series', 'SVR', 'Random Forest', 'Linear Regression'],
-    repo: `${GH}/stock-market-prediction`,
+    repo: null,
   },
 
   {
@@ -105,7 +105,7 @@ export const projects = [
       'The theory made the implementation shorter — once the state transitions were right, the code followed.',
     ],
     tags: ['Theory of Computation', 'Scheduling Algorithms', 'Operating Systems'],
-    repo: `${GH}/os-task-scheduler`,
+    repo: null,
   },
 
   {
@@ -120,7 +120,7 @@ export const projects = [
       'Measured latency, throughput and packet loss under load — the difference between TCP and UDP stops being abstract once you watch the retransmissions.',
     ],
     tags: ['C', 'Linux', 'Wireshark', 'TCP/IP', 'Socket Programming'],
-    repo: `${GH}/socket-communication-simulation`,
+    repo: null,
   },
 
   {
@@ -135,7 +135,7 @@ export const projects = [
       'My first project with a real front-end/back-end split, which is where I learned why state management matters.',
     ],
     tags: ['React.js', 'AngularJS', 'PHP', 'EmailJS', 'Full-Stack'],
-    repo: `${GH}/personalized-health-fitness`,
+    repo: null,
   },
 
   {
@@ -151,7 +151,7 @@ export const projects = [
       'The interesting part was watching where each server degraded first — the failure mode differed between Apache and Nginx.',
     ],
     tags: ['Python', 'Linux', 'Apache', 'Nginx', 'Cisco Packet Tracer', 'GNS3'],
-    repo: `${GH}/server-health-monitoring`,
+    repo: null,
     featured: true,
   },
 
@@ -167,7 +167,7 @@ export const projects = [
       'Optimised for precision and recall rather than raw accuracy, because in diagnosis a false negative and a false positive are not the same mistake.',
     ],
     tags: ['Python', 'Pandas', 'Scikit-learn', 'SQL', 'Machine Learning'],
-    repo: `${GH}/disease-prediction`,
+    repo: null,
     featured: true,
   },
 
@@ -185,7 +185,7 @@ export const projects = [
       'Writing the rules forced me to make the logic explicit in a way an if-else chain never would have.',
     ],
     tags: ['Prolog', 'Expert Systems', 'Artificial Intelligence'],
-    repo: `${GH}/touch-me-not-prolog`,
+    repo: null,
   },
 ];
 

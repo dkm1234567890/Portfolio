@@ -1,10 +1,4 @@
-// Every project, in the order the visitor meets them.
-//
-// Chronological on purpose. The river metaphor is a journey, and your work
-// genuinely does progress: C -> web -> databases -> OOP -> ML -> theory ->
-// networking -> full-stack -> systems -> ML again. A recruiter scrolling
-// top to bottom watches you level up. Sorting by "most impressive first"
-// would throw that away.
+// Existing GitHub repositories first, followed by academic projects.
 //
 // Note there is no `anchor` field here. Task 5 works out each island's
 // position along the river from its index in this array, so adding a
@@ -13,6 +7,17 @@
 const GH = 'https://github.com/dkm1234567890';
 
 export const projects = [
+  { slug: 'script-sentinel', name: 'Script Sentinel', domain: 'Agentic AI', period: 'Sep 2026', problem: 'Support screenplay pre-clearance research.', detail: ['Screenplay pre-clearance research assistant for Agentic Cinema: The Blockbuster Hackathon.', 'Uses Gemini, Google ADK and Parallel Search.'], tags: ['Gemini', 'Google ADK', 'Parallel Search'], repo: `${GH}/script-sentinel` },
+  { slug: 'lzyreader', name: 'Lzyreader', domain: 'Web / PWA', period: '2026', problem: 'Make document reading hands-free.', detail: ['A hands-free auto-scrolling document reader built as a Vite and React progressive web app.'], tags: ['React', 'Vite', 'PWA'], repo: `${GH}/Lzyreader` },
+  { slug: 'recommendationsys', name: 'Recommendation System', domain: 'Machine Learning', period: '2024', problem: 'Explore movie recommendations.', detail: ['Python prototype using movie and rating data, genre TF-IDF, and a hybrid model with Surprise SVD and KNNWithMeans.'], tags: ['Python', 'TF-IDF', 'SVD', 'KNN'], repo: `${GH}/Recommendationsys` },
+  { slug: 'frontier-week-hack', name: 'FrontierWeekHack', domain: 'Hackathon Resources', period: '2026', problem: 'Explore Microsoft Foundry hackathon labs.', detail: ['Fork of microsoft/FrontierWeekHack containing Microsoft Foundry hackathon labs.'], tags: ['Microsoft Foundry', 'Fork'], repo: `${GH}/FrontierWeekHack` },
+  { slug: 'portfolio', name: 'Portfolio', domain: 'Web', period: '2026', problem: 'Present projects and experience.', detail: ['A React portfolio site presenting projects, experience and skills.'], tags: ['React', 'JavaScript'], repo: `${GH}/Portfolio` },
+  { slug: 'venkatewara-jewellery', name: 'Venkatewara Jewellery', domain: 'JavaScript', period: 'GitHub repository', problem: 'Explore a jewellery-focused web project.', detail: ['JavaScript repository for Venkatewara Jewellery.'], tags: ['JavaScript'], repo: `${GH}/Venkatewara-Jewellery` },
+  { slug: 'rulebased', name: 'RULEBASED', domain: 'Python', period: 'GitHub repository', problem: 'Explore a rule-based project.', detail: ['Python repository named RULEBASED.'], tags: ['Python'], repo: `${GH}/RULEBASED` },
+  { slug: 'tic-tac', name: 'tic_tac', domain: 'Python', period: 'GitHub repository', problem: 'Explore a tic-tac-toe project.', detail: ['Python repository named tic_tac.'], tags: ['Python'], repo: `${GH}/tic_tac` },
+  { slug: 'brainwave-finance', name: 'Brainwave Finance', domain: 'Repository', period: 'GitHub repository', problem: 'Explore the Brainwave Finance repository.', detail: ['GitHub repository named Brainwave-Finance.'], tags: ['GitHub'], repo: `${GH}/Brainwave-Finance` },
+  { slug: 'github-profile', name: 'GitHub Profile', domain: 'Profile', period: 'GitHub repository', problem: 'Explore the GitHub profile repository.', detail: ['Profile repository for dkm1234567890.'], tags: ['GitHub'], repo: `${GH}/dkm1234567890` },
+  
   {
     slug: 'battleship-game-c',
     name: 'Battleship Game',

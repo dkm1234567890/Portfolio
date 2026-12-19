@@ -30,7 +30,7 @@ export const projects = [
       'Handled grid state, hit detection and turn management with arrays and loops only — no external libraries.',
     ],
     tags: ['C', 'Flowgorithm', 'Game Logic'],
-    repo: null,
+    repo: 'https://github.com/dkm1234567890/battleship-game-c',
   },
 
   {
